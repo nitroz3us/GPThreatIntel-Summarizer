@@ -1,5 +1,7 @@
 # GPThreatIntel-Summarizer
 
+> **Note:** Built in 2023 as an early experiment in using LLMs for cyber threat intelligence. The model options reflect what OpenAI offered at the time, and some of them have since been retired.
+
 GPThreatIntel-Summarizer is a Python-based repository that leverages the power of OpenAI's GPT (Generative Pre-trained Transformer) models to provide an automated summarization solution for Cyber Threat Intelligence (CTI) reports. This tool simplifies the process of extracting key insights from CTI reports, enabling cyber threat analysts to generate concise and informative summaries for upper management.
 
 ## Key Features
@@ -17,7 +19,7 @@ To get started with GPThreatIntel-Summarizer, follow these steps:
 1. Clone the repository:
 
     ```bash
-    git clone https://github.com/yourusername/GPThreatIntel-Summarizer.git
+    git clone https://github.com/nitroz3us/GPThreatIntel-Summarizer.git
     ```
 
 2. Install the required dependencies:
@@ -66,15 +68,10 @@ To get started with GPThreatIntel-Summarizer, follow these steps:
 - FastAPI
 - TailwindCSS
 
-## Limitations
-- OpenAI Model has its [limitations](https://platform.openai.com/docs/models/gpt-3-5), such as the number of tokens (words) it can process. The base model is GPT 3.5 Turbo and it has a token limit (words) of 4097 tokens.
-    - Therefore, if the text content that users want to send to the model is larger than 4097 tokens (words), the model would not be able to process it.  
-
-## Workarounds/Solutions to the limitations
-1. Implement text embedding (on my developer end, which is me)
-2. Use a different OpenAI model, e.g. GPT3.5 Turbo (16k), GPT4
-    - More information can be found on OpenAI's documentation here
-        - https://platform.openai.com/docs/models/overview 
+## Limitations (as of 2023)
+- When this was built, the default model was GPT-3.5 Turbo, which could only process about 4,000 tokens at a time. Long CTI reports could exceed that limit.
+- The workarounds at the time were to pick a larger-context model (GPT-3.5 Turbo 16k or GPT-4 32k) or to add text embeddings so long reports could be split and retrieved in chunks.
+- Today's models have far larger context windows, so this limit mostly reflects the state of LLMs in 2023. See OpenAI's [model documentation](https://platform.openai.com/docs/models) for current options.
 
 ## Contributing
 Contributions are welcome! If you have any suggestions, bug reports, or feature requests, please open an issue or submit a pull request.
